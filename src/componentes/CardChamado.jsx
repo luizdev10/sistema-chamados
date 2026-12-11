@@ -1,9 +1,9 @@
-export default function CardChamado({ chamados, onclick }) {
+export default function CardChamado({ chamados, onclick, remover }) {
 
     const Prioridades = {
-        baixa: { borda: "border-l-green-400", font: "text-green-400", badge: "bg-green-400/15 text-green-300"},
-        media: { borda: "border-l-yellow-400", font: "text-yellow-400", badge: "bg-yellow-400/15 text-yellow-200"},
-        alta: { borda: "border-l-red-800", font: "text-red-700", badge: "bg-red-400/15 text-red-400"}
+        Baixa: { borda: "border-l-green-400", font: "text-green-400", badge: "bg-green-400/15 text-green-300"},
+        Media: { borda: "border-l-yellow-400", font: "text-yellow-400", badge: "bg-yellow-400/15 text-yellow-200"},
+        Alta: { borda: "border-l-red-800", font: "text-red-700", badge: "bg-red-400/15 text-red-400"}
     }
     const estilos = Prioridades[chamados.prioridade]
     return (

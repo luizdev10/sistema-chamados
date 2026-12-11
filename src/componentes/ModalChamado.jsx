@@ -1,10 +1,10 @@
-export default function ModalChamado({chamado, onfechar}) {
+export default function ModalChamado({chamado, onfechar, remover}) {
     const dataFormatada = chamado.data.split('-').reverse().join('/')
 
     const Prioridades = {
-        baixa: { borda: "border-t-green-400", font: "text-green-400", },
-        media: { borda: "border-t-yellow-400", font: "text-yellow-400", },
-        alta: { borda: "border-t-red-800", font: "text-red-700", }
+        Baixa: { borda: "border-t-green-400", font: "text-green-400", },
+        Media: { borda: "border-t-yellow-400", font: "text-yellow-400", },
+        Alta: { borda: "border-t-red-800", font: "text-red-700", }
     }
     const estilos = Prioridades[chamado.prioridade];
     return (
@@ -50,6 +50,14 @@ export default function ModalChamado({chamado, onfechar}) {
 
                 <footer className="mt-5 flex items-center justify-between gap-4 border-t border-gray-700 px-5 py-3">
                     <p className="text-xs text-gray-500">Aberto em {dataFormatada}</p>
+                    <div className="flex gap-5">
+                        <button
+                        type="button"
+                        onClick={()=>{remover(chamado.id)}}
+                        className="rounded-lg bg-red-700 px-3.5 py-1.5 text-sm font-medium text-gray-100 transition hover:bg-red-800 active:scale-[0.97]"
+                    >
+                        Remover
+                    </button>
                     <button
                         type="button"
                         onClick={onfechar}
@@ -57,6 +65,8 @@ export default function ModalChamado({chamado, onfechar}) {
                     >
                         Fechar
                     </button>
+                    </div>
+                    
                 </footer>
             </div>
         </div>

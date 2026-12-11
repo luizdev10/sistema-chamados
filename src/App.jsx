@@ -1,16 +1,33 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import { Clipboard } from 'lucide-react';
 import CardChamado from './componentes/CardChamado';
 import { chamadosIniciais } from './data/chamados.js'
 import ModalChamado from './componentes/ModalChamado.jsx';
+import Formulario from './componentes/formulario.jsx';
 
 
 function App() {
   const [chamados, setChamados] = useState(chamadosIniciais)
   const [chamadoSelecionado, setChamadoSelecionado] = useState(null)
+  const [openForm, setOpenForm] = useState(false)
 
-  const EmAberto = chamados.filter((E) => E.status === "aberto");
-  const EmAndamento = chamados.filter((E) => E.status === "andamento");
-  const Concluido = chamados.filter((E) => E.status === "resolvido");
+  const EmAberto = chamados.filter((E) => E.status === "Aberto");
+  const EmAndamento = chamados.filter((E) => E.status === "Andamento");
+  const Concluido = chamados.filter((E) => E.status === "Resolvido");
+
+
+
+  const ids = chamados.map((i) => i.id)
+  function newChamado(titulo, descricao, prioridade, status) {
+    const novoChamado = { id: Math.max(0, ...ids) + 1, titulo: titulo, descricao: descricao, prioridade: prioridade, status: status, data: new Date().toLocaleDateString('en-CA') }
+    setChamados([...chamados, novoChamado])
+  }
+
+  function removeChamado (id){
+    setChamados(chamados.filter((r)=> r.id !== id))
+    setChamadoSelecionado(null)
+  }
+
 
 
   return (
@@ -53,13 +70,28 @@ function App() {
             </div>
 
           </div>
+
+
+          <button
+            onClick={() => { setOpenForm(true) }}>
+            <Clipboard />
+          </button>
+
+
         </div>
-        {chamadoSelecionado && (
-          <ModalChamado chamado={chamadoSelecionado} onfechar={() => setChamadoSelecionado(null)} />
+
+        {openForm && (
+          <Formulario addChamado={newChamado} fechar={() => setOpenForm(false)} close={setOpenForm} />
         )}
+
+        {chamadoSelecionado && (
+          <ModalChamado chamado={chamadoSelecionado} onfechar={() => setChamadoSelecionado(null)} remover={removeChamado}  />
+        )}
+
+
       </main>
     </>
   )
-}
 
+}
 export default App
