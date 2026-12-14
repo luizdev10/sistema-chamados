@@ -1,4 +1,4 @@
-export default function CardChamado({ chamados, onclick, remover }) {
+export default function CardChamado({ chamados, onclick }) {
 
     const Prioridades = {
         Baixa: { borda: "border-l-green-400", font: "text-green-400", badge: "bg-green-400/15 text-green-300"},

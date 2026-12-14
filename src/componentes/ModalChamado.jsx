@@ -1,4 +1,4 @@
-export default function ModalChamado({chamado, onfechar, remover}) {
+export default function ModalChamado({chamado, onfechar, remover, alterar}) {
     const dataFormatada = chamado.data.split('-').reverse().join('/')
 
     const Prioridades = {
@@ -36,9 +36,15 @@ export default function ModalChamado({chamado, onfechar, remover}) {
                 </header>
 
                 <div className="flex flex-wrap items-center gap-2 px-5">
-                    <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-medium text-sky-300">
-                        {chamado.status}
-                    </span>
+                    <select name="selecionar" id=""
+                    value={chamado.status}
+                    onChange={(e)=> alterar(chamado.id , e.target.value)}
+                    className="bg-gray-900 border border-gray-700 text-white rounded p-2"
+                    >
+                        <option value="Aberto" className="bg-gray-900">Aberto</option>
+                        <option value="Andamento" className="bg-gray-900">Andamento</option>
+                        <option value="Resolvido" className="bg-gray-900">Resolvido</option>
+                    </select>
                 </div>
 
                 <div className="mt-4 px-5 overflow-y-auto">

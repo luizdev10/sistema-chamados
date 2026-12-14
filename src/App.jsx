@@ -14,6 +14,7 @@ function App() {
   const EmAberto = chamados.filter((E) => E.status === "Aberto");
   const EmAndamento = chamados.filter((E) => E.status === "Andamento");
   const Concluido = chamados.filter((E) => E.status === "Resolvido");
+  const chamadoAtualizado = chamados.find((a)=> a.id === chamadoSelecionado)
 
 
 
@@ -28,7 +29,9 @@ function App() {
     setChamadoSelecionado(null)
   }
 
-
+  function alterarStatus (id, newStatus){
+    setChamados(chamados.map((item)=> item.id === id ? {...item, status: newStatus }: item ))
+  }
 
   return (
     <>
@@ -40,7 +43,7 @@ function App() {
             <div className='[scrollbar-width:thin] [scrollbar-color:#494672ff_transparent] flex flex-col items-center w-full flex-1 min-h-0 overflow-y-auto'>
 
               {EmAberto.map((item) => (
-                <CardChamado key={item.id} chamados={item} onclick={() => setChamadoSelecionado(item)} />
+                <CardChamado key={item.id} chamados={item} onclick={() => setChamadoSelecionado(item.id)} />
               ))}
             </div>
 
@@ -52,7 +55,7 @@ function App() {
             <h2 className='text-xl font-normal font-bold text-white pb-4'>Em andamento</h2>
             <div className='[scrollbar-width:thin] [scrollbar-color:#494672ff_transparent] flex flex-col items-center w-full flex-1 min-h-0 overflow-y-auto'>
               {EmAndamento.map((item) => (
-                <CardChamado key={item.id} chamados={item} onclick={() => setChamadoSelecionado(item)} />
+                <CardChamado key={item.id} chamados={item} onclick={() => setChamadoSelecionado(item.id)} />
               ))}
 
             </div>
@@ -65,7 +68,7 @@ function App() {
             <div className='[scrollbar-width:thin] [scrollbar-color:#494672ff_transparent] flex flex-col items-center w-full flex-1 min-h-0 overflow-y-auto'>
 
               {Concluido.map((item) => (
-                <CardChamado key={item.id} chamados={item} onclick={() => setChamadoSelecionado(item)} />
+                <CardChamado key={item.id} chamados={item} onclick={() => setChamadoSelecionado(item.id)} />
               ))}
             </div>
 
@@ -84,8 +87,8 @@ function App() {
           <Formulario addChamado={newChamado} fechar={() => setOpenForm(false)} close={setOpenForm} />
         )}
 
-        {chamadoSelecionado && (
-          <ModalChamado chamado={chamadoSelecionado} onfechar={() => setChamadoSelecionado(null)} remover={removeChamado}  />
+        {chamadoAtualizado && (
+          <ModalChamado alterar={alterarStatus} chamado={chamadoAtualizado} onfechar={() => setChamadoSelecionado(null)} remover={removeChamado}  />
         )}
 
 
