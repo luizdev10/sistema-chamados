@@ -1,4 +1,4 @@
-export default function ModalChamado({chamado, onfechar, remover, alterar}) {
+export default function ModalChamado({chamado, onfechar, alterar, confirmar}) {
     const dataFormatada = chamado.data.split('-').reverse().join('/')
 
     const Prioridades = {
@@ -59,7 +59,7 @@ export default function ModalChamado({chamado, onfechar, remover, alterar}) {
                     <div className="flex gap-5">
                         <button
                         type="button"
-                        onClick={()=>{remover(chamado.id)}}
+                        onClick={confirmar}
                         className="rounded-lg bg-red-700 px-3.5 py-1.5 text-sm font-medium text-gray-100 transition hover:bg-red-800 active:scale-[0.97]"
                     >
                         Remover

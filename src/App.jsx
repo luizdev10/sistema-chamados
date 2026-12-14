@@ -4,17 +4,19 @@ import CardChamado from './componentes/CardChamado';
 import { chamadosIniciais } from './data/chamados.js'
 import ModalChamado from './componentes/ModalChamado.jsx';
 import Formulario from './componentes/formulario.jsx';
+import ConfirmacaoEX from './componentes/confimacaoRemove.jsx';
 
 
 function App() {
   const [chamados, setChamados] = useState(chamadosIniciais)
   const [chamadoSelecionado, setChamadoSelecionado] = useState(null)
+  const [confirmacaoExcluir, setConfirmacaoExcluir] = useState(false)
   const [openForm, setOpenForm] = useState(false)
 
   const EmAberto = chamados.filter((E) => E.status === "Aberto");
   const EmAndamento = chamados.filter((E) => E.status === "Andamento");
   const Concluido = chamados.filter((E) => E.status === "Resolvido");
-  const chamadoAtualizado = chamados.find((a)=> a.id === chamadoSelecionado)
+  const chamadoAtualizado = chamados.find((a) => a.id === chamadoSelecionado)
 
 
 
@@ -24,13 +26,13 @@ function App() {
     setChamados([...chamados, novoChamado])
   }
 
-  function removeChamado (id){
-    setChamados(chamados.filter((r)=> r.id !== id))
+  function removeChamado(id) {
+    setChamados(chamados.filter((r) => r.id !== id))
     setChamadoSelecionado(null)
   }
 
-  function alterarStatus (id, newStatus){
-    setChamados(chamados.map((item)=> item.id === id ? {...item, status: newStatus }: item ))
+  function alterarStatus(id, newStatus) {
+    setChamados(chamados.map((item) => item.id === id ? { ...item, status: newStatus } : item))
   }
 
   return (
@@ -88,9 +90,19 @@ function App() {
         )}
 
         {chamadoAtualizado && (
-          <ModalChamado alterar={alterarStatus} chamado={chamadoAtualizado} onfechar={() => setChamadoSelecionado(null)} remover={removeChamado}  />
+          <ModalChamado alterar={alterarStatus} chamado={chamadoAtualizado} onfechar={() => setChamadoSelecionado(null)} remover={removeChamado} confirmar={() => setConfirmacaoExcluir(true)} />
         )}
+        {confirmacaoExcluir && (
+          <ConfirmacaoEX
+            chamado={chamadoAtualizado}
+            confirmar={() => {
+              removeChamado(chamadoAtualizado.id)
+              setConfirmacaoExcluir(false)
+            }}
+            cancelar={() => setConfirmacaoExcluir(false)}
+          />
 
+        )}
 
       </main>
     </>
