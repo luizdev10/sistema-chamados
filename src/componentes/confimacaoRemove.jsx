@@ -1,3 +1,5 @@
+import {formatarId} from '../utils/formatarid.js'
+
 export default function ConfirmacaoEX({chamado, confirmar, cancelar}){
     return(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/10 backdrop-blur-[2px]">
@@ -10,7 +12,7 @@ export default function ConfirmacaoEX({chamado, confirmar, cancelar}){
             >
                 <header className="flex items-start justify-between gap-4 p-5 pb-3">
                     <div className="min-w-0">
-                        <p className="text-xs font-mono text-gray-500">Chamado #{chamado.id}</p>
+                        <p className="text-xs font-mono text-gray-500">Chamado #{formatarId(chamado.id)}</p>
                         <h2 id="modal-titulo" className="mt-1 text-xl font-semibold text-gray-50 wrap-break-word">
                            Remover chamado?
                         </h2>

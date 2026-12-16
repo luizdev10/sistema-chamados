@@ -1,3 +1,5 @@
+import {formatarId} from '../utils/formatarid.js'
+
 export default function ModalChamado({chamado, onfechar, alterar, confirmar}) {
     const dataFormatada = chamado.data.split('-').reverse().join('/')
 
@@ -18,7 +20,7 @@ export default function ModalChamado({chamado, onfechar, alterar, confirmar}) {
             >
                 <header className="flex items-start justify-between gap-4 p-5 pb-3">
                     <div className="min-w-0">
-                        <p className="text-xs font-mono text-gray-500">{chamado.id}</p>
+                        <p className="text-xs font-mono text-gray-500">#{formatarId(chamado.id)}</p>
                         <h2 id="modal-titulo" className="mt-1 text-xl font-semibold text-gray-50 wrap-break-word">
                            {chamado.titulo}
                         </h2>

@@ -1,3 +1,4 @@
+import {formatarId} from '../utils/formatarid.js'
 export default function CardChamado({ chamados, onclick }) {
 
     const Prioridades = {
@@ -19,7 +20,7 @@ export default function CardChamado({ chamados, onclick }) {
                 </div>
 
                 <div className="flex items-center justify-between">
-                    <p className="text-xs font-mono text-gray-500">#{chamados.id}</p>
+                    <p className="text-xs font-mono text-gray-500">#{formatarId(chamados.id)}</p>
                     <p className={`items-center gap-1.5 rounded-full ${estilos.badge} px-2.5 py-0.5 text-xs font-medium `}>
 
                         {chamados.prioridade}
