@@ -5,15 +5,18 @@ export default function Formulario({ fechar, addChamado, close }) {
     const [descricao, setDescricao] = useState("")
     const [prioridade, setPrioridade ] = useState("Baixa")
     const [status, setStatus] = useState("Aberto")
+    const [error, setError] = useState("")
 
     const enviarform = (w) => {
 
         w.preventDefault()
 
         if(titulo.trim() === ""){
+            setError("Preencha o campo titulo")
             return;
         }
         if(descricao.trim() === ""){
+            setError("Descreva o que o seu chamado!!")
             return;
         }
 
@@ -36,7 +39,7 @@ export default function Formulario({ fechar, addChamado, close }) {
                 <form onSubmit={enviarform} className="flex flex-col gap-2">
                     
 
-                    <label htmlfor="titulo" className="text-gray-300 mt-2">Titulo:</label>
+                    <label htmlFor="titulo" className="text-gray-300 mt-2">Titulo:</label>
                     <input 
                     id="titulo" 
                     value={titulo}
@@ -63,6 +66,9 @@ export default function Formulario({ fechar, addChamado, close }) {
                         <option value="Media" className="bg-gray-400">Media</option>
                         <option value="Alta" className="bg-gray-400">Alta</option>
                     </select>
+                    {error && (
+                        <p className="text-red-500">{error}</p>
+                    )}
                     <button type="submit"  className="mt-3 rounded-lg bg-indigo-600 py-2.5 font-medium text-white cursor-pointer transition hover:bg-indigo-500 active:scale-[0.97]">Criar Chamado</button>
                 </form>
             </div>
