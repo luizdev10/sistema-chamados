@@ -52,11 +52,20 @@ function App() {
 
   return (
     <>
-      <main className='bg-gray-900 w-full h-screen overflow-hidden font-inter'>
-        <div className='flex p-3 md:p-5 gap-4 h-full overflow-x-auto snap-x snap-mandatory'>
+      <main className='flex flex-col bg-gray-950 w-full h-screen overflow-hidden font-inter'>
+        <header className='border-b border-gray-800 px-5 py-4'>
+          <h1 className='text-2xl font-bold text-white'>Help Desk</h1>
+          <p className='text-sm text-gray-400'>Acompanhe os chamados de suporte</p>
+        </header>
+
+        <div className='[scrollbar-width:thin] [scrollbar-color:#494672ff_transparent] flex flex-1 min-h-0 md:justify-center p-3 md:p-5 gap-4 overflow-x-auto snap-x snap-mandatory'>
           {/*em aberto*/}
-          <div className='flex flex-col bg-gray-800 w-[85%] shrink-0 snap-center md:w-auto md:shrink md:flex-1 md:max-w-80 items-center pb-5 pt-2 rounded-lg'>
-            <h2 className='text-xl font-normal font-bold text-white pb-4'>A Iniciar ({qtdAberto})</h2>
+          <div className='flex flex-col bg-gray-900 border border-gray-800 w-[85%] shrink-0 snap-center md:w-auto md:shrink md:flex-1 md:max-w-80 items-center pb-3 rounded-xl'>
+            <div className='flex items-center gap-2 w-full px-4 py-3'>
+              <span className='size-2.5 rounded-full bg-sky-400' />
+              <h2 className='text-sm font-semibold text-gray-100'>A iniciar</h2>
+              <span className='ml-auto rounded-full bg-gray-800 px-2.5 py-0.5 text-xs font-medium text-gray-300'>{qtdAberto}</span>
+            </div>
             <div className='[scrollbar-width:thin] [scrollbar-color:#494672ff_transparent] flex flex-col items-center w-full flex-1 min-h-0 overflow-y-auto'>
 
               {EmAberto.map((item) => (
@@ -68,8 +77,12 @@ function App() {
           </div>
 
           {/*em andamento*/}
-          <div className='flex flex-col bg-gray-800 w-[85%] shrink-0 snap-center md:w-auto md:shrink md:flex-1 md:max-w-80 items-center pb-5 pt-2 rounded-lg'>
-            <h2 className='text-xl font-normal font-bold text-white pb-4'>Em andamento ({qtdAndamento})</h2>
+          <div className='flex flex-col bg-gray-900 border border-gray-800 w-[85%] shrink-0 snap-center md:w-auto md:shrink md:flex-1 md:max-w-80 items-center pb-3 rounded-xl'>
+            <div className='flex items-center gap-2 w-full px-4 py-3'>
+              <span className='size-2.5 rounded-full bg-amber-400' />
+              <h2 className='text-sm font-semibold text-gray-100'>Em andamento</h2>
+              <span className='ml-auto rounded-full bg-gray-800 px-2.5 py-0.5 text-xs font-medium text-gray-300'>{qtdAndamento}</span>
+            </div>
             <div className='[scrollbar-width:thin] [scrollbar-color:#494672ff_transparent] flex flex-col items-center w-full flex-1 min-h-0 overflow-y-auto'>
               {EmAndamento.map((item) => (
                 <CardChamado key={item.id} chamados={item} onclick={() => setChamadoSelecionado(item.id)} />
@@ -80,8 +93,12 @@ function App() {
 
           </div>
           {/*em andamento*/}
-          <div className='flex flex-col bg-gray-800 w-[85%] shrink-0 snap-center md:w-auto md:shrink md:flex-1 md:max-w-80 items-center pb-5 pt-2 rounded-lg'>
-            <h2 className='text-xl font-normal font-bold text-white pb-4'>Concluido ({qtdConcluido})</h2>
+          <div className='flex flex-col bg-gray-900 border border-gray-800 w-[85%] shrink-0 snap-center md:w-auto md:shrink md:flex-1 md:max-w-80 items-center pb-3 rounded-xl'>
+            <div className='flex items-center gap-2 w-full px-4 py-3'>
+              <span className='size-2.5 rounded-full bg-emerald-400' />
+              <h2 className='text-sm font-semibold text-gray-100'>Concluído</h2>
+              <span className='ml-auto rounded-full bg-gray-800 px-2.5 py-0.5 text-xs font-medium text-gray-300'>{qtdConcluido}</span>
+            </div>
             <div className='[scrollbar-width:thin] [scrollbar-color:#494672ff_transparent] flex flex-col items-center w-full flex-1 min-h-0 overflow-y-auto'>
 
               {Concluido.map((item) => (
